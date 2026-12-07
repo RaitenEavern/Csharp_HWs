@@ -2,28 +2,80 @@
 {
     static void Main()
     {
+        // Проверяем конструкторы
+        MyList<int> empty = new MyList<int>();
+        PrintList("Default constructor", empty);
+
+        MyList<int> custom = new MyList<int>(8);
+        PrintList("Custom capacity", custom);
+
         // Конструктор с заполнением
         MyList<int> health = new MyList<int>(5, 100);
-        // health: [100, 100, 100, 100, 100], Size=5, Capacity=5
-        health[2] = 75;
-        // health: [100, 100, 75, 100, 100]
-        health.Add(50);
-        // реаллокация: Capacity стал 10
-        // health: [100, 100, 75, 100, 100, 50], Size=6
-        health.Insert(0, 200);
-        // health: [200, 100, 100, 75, 100, 100, 50], Size=7
-        health.Erase(3);
-        // health: [200, 100, 100, 100, 100, 50], Size=6
-        Console.WriteLine(health.Contains(100)); // True
-        Console.WriteLine(health.IndexOf(50)); // 5
-        Console.WriteLine(health.IndexOf(999)); // -1
-        var wounded = health.Filter(hp => hp < 100);
-        // wounded: [50], Size=1
-        health.Reverse();
-        // health: [50, 100, 100, 100, 100, 200]
-        health.Clear();
-        // health: [], Size=0, Capacity=4
+        PrintList("Filled constructor", health);
 
+        // Проверяем индексатор
+        health[2] = 75;
+        PrintList("Indexer", health);
+
+        // Добавляем элемент
+        health.Add(50);
+        PrintList("Add(50)", health);
+
+        // Вставляем элемент
+        health.Insert(0, 200);
+        PrintList("Insert(0, 200)", health);
+
+        // Удаляем элемент
+        health.Erase(3);
+        PrintList("Erase(3)", health);
+
+        // Проверяем поиск элементов
+        Console.WriteLine($"Contains(100): {health.Contains(100)}");
+        Console.WriteLine($"Contains(999): {health.Contains(999)}");
+
+        Console.WriteLine($"IndexOf(50): {health.IndexOf(50)}");
+        Console.WriteLine($"IndexOf(999): {health.IndexOf(999)}");
+
+        // Фильтруем список
+        MyList<int> wounded = health.Filter(hp => hp < 100);
+        PrintList("Filter(hp < 100)", wounded);
+
+        // Разворачиваем список
+        health.Reverse();
+        PrintList("Reverse()", health);
+
+        // Увеличиваем вместимость
+        health.Capacity = 12;
+        PrintList("Capacity = 12", health);
+
+        // Уменьшаем вместимость
+        health.Capacity = 3;
+        PrintList("Capacity = 3", health);
+
+        // Очищаем список
+        health.Clear();
+        PrintList("Clear()", health);
+
+        // Проверяем добавление при нулевой вместимости
+        MyList<int> zero = new MyList<int>(0, 100);
+        zero.Add(10);
+        PrintList("Add to zero capacity", zero);
+    }
+
+    static void PrintList<T>(string name, MyList<T> list)
+    {
+        Console.Write($"{name}: [");
+
+        for (int i = 0; i < list.Size; i++)
+        {
+            Console.Write(list[i]);
+
+            if (i < list.Size - 1) Console.Write(", ");
+        }
+
+        Console.WriteLine("]");
+        Console.WriteLine($"Size = {list.Size}, Capacity = {list.Capacity}");
+        Console.WriteLine();
     }
 }
 
